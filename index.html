@@ -489,7 +489,7 @@
 
         <section class="project-embed" id="project-yarlung">
           <h2>Yarlung Tsangpo Hydropower Siting Analysis</h2>
-          <p>An interactive multi-criteria model predicting optimal hydropower dam sites along the Yarlung Tsangpo's Great Bend, validated against the approved Medog megaproject. Click any river reach to see its suitability scores.</p>
+          <p>An open-data recreation of a hydropower siting analysis along a 60-kilometre stretch of the Yarlung Tsangpo's Great Bend. The model scores 145 mainstem reaches on channel gradient, drainage-area proxy for discharge, valley confinement, and settlement proximity, then compares the predicted corridor with the approved Medog Hydropower Station site. The agreement is strongest at the corridor scale: the approved site falls in a high-suitability class, while the model's highest-scoring reaches sit slightly upstream, making the trade-off between energy potential, displacement, access, and unmodelled engineering constraints visible.</p>
 
           <iframe
             src="https://ztgis.maps.arcgis.com/apps/instant/basic/index.html?appid=25003fb134ae48849024f3c1d43d2469"
@@ -498,7 +498,7 @@
             allowfullscreen loading="lazy" title="Yarlung Tsangpo hydropower siting analysis">
           </iframe>
 
-          <p><a href="https://ztgis.maps.arcgis.com/apps/instant/basic/index.html?appid=25003fb134ae48849024f3c1d43d2469" target="_blank" rel="noopener">Open the full app ↗</a></p>
+          <p><a href="Yarlung_Tsangpo_Optimal_Site_Analysis.pdf" target="_blank" rel="noopener">Read the full analysis ↗</a> · <a href="https://ztgis.maps.arcgis.com/apps/instant/basic/index.html?appid=25003fb134ae48849024f3c1d43d2469" target="_blank" rel="noopener">Open the full app ↗</a></p>
         </section>
 
         <p class="sublabel t" id="project-noaa" style="margin-top:clamp(72px,10vw,120px)">Project 03 — Data engineering</p>
@@ -555,6 +555,12 @@ ogr2ogr -f Parquet -overwrite \
         <p class="lead">Research and analytical writing on climate risk, environmental policy, energy, and impact assessment. Each opens as a PDF in a new tab.</p>
 
         <div class="writing-list">
+          <a class="witem" href="Yarlung_Tsangpo_Optimal_Site_Analysis.pdf" target="_blank" rel="noopener">
+            <div class="wtype t">Hydropower Siting &amp; GIS Analysis</div>
+            <div class="wtitle">Predicting the Best Places to Build a Dam — Yarlung Tsangpo<span class="warr">↗</span></div>
+            <div class="wmeta">Recreated analysis based on Tsinghua University research · 2026</div>
+            <p class="wdesc">A plain-language account of an open-data suitability model that rates 145 river reaches on head, drainage area, valley confinement, and settlement proximity, then tests its prediction against the approved Medog project. The interactive ArcGIS scene lets readers inspect the component and composite scores for each reach.</p>
+          </a>
           <a class="witem" href="Koshi-GLOF-Report.pdf" target="_blank" rel="noopener">
             <div class="wtype r">Climate Risk &amp; GIS Analysis</div>
             <div class="wtitle">Glacial Lake Outburst Flood Risk Mapping — Koshi Basin<span class="warr">↗</span></div>

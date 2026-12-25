@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23E9EFE3'/%3E%3Cpath d='M16 17.5V29' stroke='%238C6D46' stroke-width='2'/%3E%3Ccircle cx='16' cy='10' r='6.6' fill='%232F7D4F'/%3E%3Ccircle cx='9.6' cy='15' r='4.3' fill='%232F7D4F' opacity='.85'/%3E%3Ccircle cx='22.4' cy='15' r='4.3' fill='%232F7D4F' opacity='.85'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23E9EFE3'/%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23202A1C' stroke-width='2'/%3E%3Cpolygon points='16,5 19,16 16,14 13,16' fill='%232F7D4F'/%3E%3Cpolygon points='16,27 13,16 16,18 19,16' fill='%234F5C43'/%3E%3C/svg%3E">
 <style>
   :root{
     --paper:#E9EFE3;        /* soft sage paper */
@@ -86,6 +86,11 @@
   .tab:focus-visible{outline:2.5px solid var(--glacier);outline-offset:3px;border-radius:2px}
 
   .topline{height:1px;background:var(--line);margin-bottom:clamp(30px,6vw,64px)}
+  .hero{position:relative;width:100vw;margin-left:calc(50% - 50vw);min-height:clamp(420px,72vh,760px);display:flex;align-items:flex-end;background:url("qinghai-lake-banner.png") center 42%/cover no-repeat}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(233,239,227,.96) 0%,rgba(233,239,227,.55) 34%,rgba(233,239,227,0) 62%)}
+  .hero .wrap{width:100%;padding-bottom:0}
+  .hero .masthead{position:relative;z-index:1}
+  .hero .topline{position:relative;z-index:1;margin-bottom:0}
 
   /* ---------- Layout spine ---------- */
   .sheet{display:grid;grid-template-columns:var(--spine) 1fr;gap:0;align-items:start}
@@ -347,16 +352,14 @@
 </style>
 </head>
 <body>
-<div class="wrap">
-
+<div class="hero"><div class="wrap">
   <header class="masthead">
     <a class="brand" href="#work" data-tab="work" aria-label="Zhenyi Tsai — home">
       <svg class="mark" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
-        <path d="M15 16.5V27" stroke="var(--mauve)" stroke-width="2" stroke-linecap="round"/>
-        <path d="M15 27c0-1.6-1.3-2.6-3-2.6M15 27c0-2.2 1.8-3.6 4-3.6" stroke="var(--mauve)" stroke-width="1.4" stroke-linecap="round"/>
-        <circle cx="15" cy="9.5" r="6.3" fill="var(--risk)"/>
-        <circle cx="9.2" cy="14" r="4.1" fill="var(--risk)" opacity=".85"/>
-        <circle cx="20.8" cy="14" r="4.1" fill="var(--risk)" opacity=".85"/>
+        <circle cx="15" cy="15" r="13" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+        <polygon points="15,4 18,15 15,13 12,15" fill="var(--risk)"/>
+        <polygon points="15,26 12,15 15,17 18,15" fill="var(--ink-soft)"/>
+        <circle cx="15" cy="15" r="1.8" fill="var(--ink)"/>
       </svg>
       <span>
         <h1>Zhenyi Tsai</h1>
@@ -372,6 +375,8 @@
     </nav>
   </header>
   <div class="topline"></div>
+  </div></div>
+  <div class="wrap">
 
   <!-- ============ WORK ============ -->
   <section class="panel is-active" id="work" role="tabpanel" aria-labelledby="tab-work" tabindex="-1">
@@ -381,6 +386,7 @@
       </div>
       <div class="project-links">
         <a href="#project-gyirong">Gyirong flood corridor</a>
+        <a href="#project-arcgis-webscene">ArcGIS 3D web scene</a>
         <a href="#project-yarlung">Yarlung siting analysis</a>
         <a href="#project-koshi">Koshi basin risk</a>
         <a href="#project-noaa">NOAA storm pipeline</a>
@@ -393,14 +399,18 @@
       </aside>
       <div class="col">
 
-        <p class="kicker" id="project-gyirong"><span class="dot"></span>Disaster-response cartography, Gyirong–Nepal flood corridor</p>
-        <h2 class="head">A live 3D terrain scene of the Bhote Koshi flood corridor</h2>
-        <p class="lead">An interactive, self-hosted 3D scene of the Gyirong (སྐྱིད་གྲོང་རྫོང་།)–Nepal border corridor, built to map the 26 August 2026 Bhote Koshi flash flood in three dimensions. Drag to orbit, scroll to zoom, use WASD or the arrow keys to walk the corridor, and click any settlement for dated situation-report updates.</p>
+        <p class="sublabel r">Project 01 — ArcGIS 3D web scene</p>
+        <section class="project-embed" id="project-arcgis-webscene" style="margin-top:18px;padding-top:0;border-top:0">
+          <h2>Bhote Koshi–Trishuli corridor in Nepal–China</h2>
+          <p>An ArcGIS Online 3D web scene of the 26 August 2026 ice-rock avalanche and debris flow that travelled from Gyirong, Tibet, down the Bhote Koshi–Trishuli corridor in Nepal. The scene shows the approximate source area, detachment zone, barrier lakes, affected river paths, flood extent, settlements, energy infrastructure, and monitoring sensors. Developed in the Sherpa Lab at the University of British Columbia, supervised by Professor Pasang Sherpa, to accompany a public ArcGIS StoryMap on the communities affected by the flood. Layer boundaries are approximate and based on satellite imagery and published reports; the scene is for research, education, and communication, not emergency response or engineering decisions.</p>
+          <iframe src="https://ztgis.maps.arcgis.com/home/webscene/viewer.html?webscene=5877ab96fd7e42daa84e31f9210c1349" width="100%" height="600" frameborder="0" style="border:1px solid #ccc; border-radius:8px;" allowfullscreen loading="lazy" title="Bhote Koshi–Trishuli corridor ArcGIS 3D web scene"></iframe>
+          <p><a href="https://ztgis.maps.arcgis.com/home/item.html?id=5877ab96fd7e42daa84e31f9210c1349#overview" target="_blank" rel="noopener">Open the scene in ArcGIS Online ↗</a> · <a href="https://www.zotero.org/groups/5047786/gyirongtrishuli_flood_26_august_2026/library" target="_blank" rel="noopener">Source library ↗</a></p>
+        </section>
 
-        <figure class="plate embed">
-          <iframe src="https://zhenyijr.github.io/3D-Projection-of-Gyirong/index.html" loading="lazy" title="Interactive 3D scene of the Gyirong–Nepal flood corridor" allow="fullscreen"></iframe>
-          <figcaption><span class="fignum r">Fig. 01</span><span class="cap"><em>Interactive scene.</em> Live embed — drag to orbit, scroll to zoom, WASD/arrows to pan, Q/E to rotate. Click a settlement label or legend item for dated updates sourced from official situation reports. <a href="https://zhenyijr.github.io/3D-Projection-of-Gyirong/index.html" target="_blank" rel="noopener">Open full-screen ↗</a> · <a href="https://github.com/zhenyijr/3D-Projection-of-Gyirong" target="_blank" rel="noopener">View project repo ↗</a></span></figcaption>
-        </figure>
+        <p class="sublabel r" id="project-gyirong" style="margin-top:clamp(56px,9vw,96px)">Separate project — HTML flood-path simulation</p>
+        <p class="kicker"><span class="dot"></span>Disaster-response cartography, Gyirong–Nepal flood corridor</p>
+        <h2 class="head" style="font-size:clamp(1.5rem,1.2rem + 1vw,2rem);max-width:28ch">HTML simulation of the Bhote Koshi flood path</h2>
+        <p class="lead" style="font-size:1rem">A hand-built, single-file HTML simulation tracing the flood path across 3D terrain in the browser — Three.js, a Copernicus DEM encoded as Terrain-RGB, and client-side settlement updates, with no backend or map tiles. A simulation only; not for emergency response, navigation, or engineering use.</p>
 
         <div class="prose">
           <p class="drop">This project was designed to create an interactive, web-based situational map of the 26 August 2026 Bhote Koshi flash flood, documenting where the event originated, how it propagated through the Gyirong–Nepal corridor, and which communities were affected as conditions evolved. Rather than presenting a static map alone, the interface combines terrain context with live-style incident updates, making it easier to understand both the physical hazard and the human impact in a single, navigable environment.</p>
@@ -408,6 +418,11 @@
         </div>
 
         <div class="note"><b>Method &amp; tools.</b> The project follows a rapid-response GIS workflow: Copernicus DEM tiles are mosaicked, clipped, and encoded into a Terrain-RGB PNG in Python using rasterio, numpy, and Pillow; the browser then reconstructs the terrain as a real 3D mesh in Three.js and overlays flood path indicators, affected settlements, and dated situation updates sourced from official reporting. The result is an interactive web map designed to communicate what happened during the flood, what changed over time, and where the most severe impacts were concentrated. <a href="https://github.com/zhenyijr/3D-Projection-of-Gyirong" target="_blank" rel="noopener">Project repo ↗</a></div>
+
+        <figure class="plate embed">
+          <iframe src="https://zhenyijr.github.io/3D-Projection-of-Gyirong/index.html" loading="lazy" title="Interactive 3D scene of the Gyirong–Nepal flood corridor" allow="fullscreen"></iframe>
+          <figcaption><span class="fignum r">Fig. 01</span><span class="cap"><em>Interactive scene.</em> Live embed — drag to orbit, scroll to zoom, WASD/arrows to pan, Q/E to rotate. Click a settlement label or legend item for dated updates sourced from official situation reports. <a href="https://zhenyijr.github.io/3D-Projection-of-Gyirong/index.html" target="_blank" rel="noopener">Open full-screen ↗</a> · <a href="https://github.com/zhenyijr/3D-Projection-of-Gyirong" target="_blank" rel="noopener">View project repo ↗</a></span></figcaption>
+        </figure>
 
         <p class="sublabel r" id="project-koshi" style="margin-top:clamp(56px,9vw,96px)">Project 02 — Glacial hazard screening</p>
         <p class="kicker"><span class="dot"></span>Glacial lake outburst flood screening, Nepal's Koshi Basin</p>

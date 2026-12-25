@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bhote Koshi–Trishuli corridor — 3D web scene</title>
+<link rel="stylesheet" href="https://js.arcgis.com/4.32/esri/themes/light/main.css">
+<style>html,body,#view{margin:0;height:100%;width:100%}</style>
+<script src="https://js.arcgis.com/4.32/"></script>
+</head><body><div id="view"></div>
+<script>
+require(["esri/WebScene","esri/views/SceneView","esri/widgets/LayerList","esri/widgets/Legend","esri/widgets/Expand"],function(WebScene,SceneView,LayerList,Legend,Expand){
+  var scene=new WebScene({portalItem:{id:"5877ab96fd7e42daa84e31f9210c1349",portal:{url:"https://ztgis.maps.arcgis.com"}}});
+  var view=new SceneView({container:"view",map:scene});
+  view.ui.add(new Expand({view:view,content:new LayerList({view:view}),expanded:false}),"top-right");
+  view.ui.add(new Expand({view:view,content:new Legend({view:view}),expanded:false}),"bottom-left");
+});
+</script></body></html>
